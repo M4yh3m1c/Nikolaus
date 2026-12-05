@@ -98,6 +98,8 @@ h1{font-size:clamp(34px,7vw,52px)}
 .sig{font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--red2);margin-top:18px}
 .voucher{border:2px dashed var(--red);border-radius:14px;padding:14px 16px;margin:16px 0;background:#fff}
 .voucher b{display:block;font-family:Fraunces,Georgia,serif;font-size:20px}
+.pdf{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 4px 0 var(--red2)}
+.pdf[hidden]{display:none}
 .close{margin-top:10px;background:transparent;border:1px solid #c9b8d6;color:#2a1838;border-radius:999px;padding:10px 20px;min-height:44px}
 </style>
 <div class="reveal" id="reveal" role="dialog" aria-modal="true" aria-labelledby="gTitle">
@@ -107,6 +109,7 @@ h1{font-size:clamp(34px,7vw,52px)}
     <img class="gimg" id="gImg" alt="" hidden>
     <div id="gText"></div>
     <div class="voucher" id="gVoucher" hidden><b id="gVTitle"></b><span id="gVText"></span></div>
+    <a class="pdf" id="gPdf" href="#" target="_blank" rel="noopener" hidden>Buchung ansehen (PDF)</a>
     <p class="sig" id="gSig"></p>
     <button class="close" id="closeBtn">Nochmal den Stiefel ansehen</button>
   </article>
@@ -122,17 +125,19 @@ const CONFIG = {
   ziel: [2026, 12, 6, 7, 0],
   geschenk: {
     kicker: "Vom Nikolaus (und ein bisschen von mir)",
-    titel: "Dein Nikolausgeschenk",
+    titel: "Ein Spa-Tag nur für dich",
     // Absätze des Briefs – einfach Text austauschen
     text: [
       "Liebe Sabrina,",
-      "du kümmerst dich jeden Tag um alle anderen. Heute ist mal nur für dich.",
-      "Hier steht gleich, was der Nikolaus dir in den Stiefel gelegt hat."
+      "du kümmerst dich jeden Tag um alle anderen. Am 15. Dezember ist mal nur Zeit für dich.",
+      "Der Nikolaus hat dir vier Stunden im PureSpa in Oberhausen gebucht: Wasser, Wärme, Ruhe und niemand, der etwas von dir will."
     ],
     // Optional: Gutschein-Kasten (auf null setzen, wenn nicht gebraucht)
-    gutschein: { titel: "Gutschein", text: "Einlösbar, wann immer du magst." },
+    gutschein: { titel: "PureSpa Oberhausen", text: "Dienstag, 15. Dezember 2026 · 10:00 bis 14:00 Uhr" },
     // Optional: Bild als data:-URL (z. B. ein Foto des Geschenks), sonst null
     bild: null,
+    // Optional: PDF im Repo (z. B. "buchung.pdf"), wird als Button angezeigt, sonst null
+    pdf: null,
     gruss: "Dein Tobi"
   }
 };
@@ -172,6 +177,7 @@ function fill(){
   (g.text||[]).forEach(t => { const p = document.createElement("p"); p.textContent = t; $("gText").appendChild(p); });
   if (g.gutschein){ $("gVoucher").hidden = false; $("gVTitle").textContent = g.gutschein.titel; $("gVText").textContent = g.gutschein.text; }
   if (g.bild){ $("gImg").src = g.bild; $("gImg").hidden = false; }
+  if (g.pdf){ $("gPdf").href = g.pdf; $("gPdf").hidden = false; }
   $("gSig").textContent = g.gruss || "";
 }
 $("openBtn").addEventListener("click", () => {
